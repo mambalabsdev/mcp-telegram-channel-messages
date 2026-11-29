@@ -214,7 +214,7 @@ server.registerTool(
       "Read messages from public Telegram channels through the public t.me web preview. Returns one row per message with text, date, views, reactions, media links, links, hashtags, and forward and reply details, newest first, plus a free summary row per channel with title, subscriber count, and description.",
     annotations: {
       title: "Get Telegram channel messages",
-      readOnlyHint: true,
+      readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: true,
