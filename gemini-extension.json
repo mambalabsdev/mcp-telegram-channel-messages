@@ -1,0 +1,25 @@
+{
+  "name": "mcp-telegram-channel-messages",
+  "version": "1.0.4",
+  "description": "MCP server for Telegram Channel Messages: posts from public Telegram channels with views and reactions.",
+  "mcpServers": {
+    "mcp-telegram-channel-messages": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-telegram-channel-messages"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "APIFY_TOKEN",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true
+    }
+  ]
+}
