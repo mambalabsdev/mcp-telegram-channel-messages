@@ -1,0 +1,49 @@
+{
+  "name": "mamba-telegram-channel-messages",
+  "displayName": "Telegram Channel Messages",
+  "version": "1.0.4",
+  "description": "MCP server for Telegram Channel Messages: posts from public Telegram channels with views and reactions.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/telegram-channel-messages",
+  "repository": "https://github.com/mambalabsdev/mcp-telegram-channel-messages",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "telegram",
+    "telegram-channel",
+    "messages",
+    "social-media",
+    "scraper",
+    "apify",
+    "mcp"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/telegram-channel-messages",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-telegram-channel-messages/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-telegram-channel-messages": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-telegram-channel-messages@1.0.4"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
