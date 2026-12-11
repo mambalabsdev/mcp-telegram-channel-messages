@@ -18,7 +18,7 @@ An MCP server for the Mamba Labs Telegram Channel Messages actor on Apify. Publi
 
 ## What it does
 
-Takes public Telegram channel usernames or t.me links and returns one row per message, newest first, with text, date, views, reactions, media links, links, and forward and reply details, plus a free summary row per channel.
+Takes public Telegram channel usernames or t.me links and returns one row per message, newest first, with text, date, views, reactions, media links, links, and forward and reply details, plus a free summary row per channel with median views, posts per day, and reach per subscriber. Pass `keywords` to get only the messages that mention them.
 
 All of the work runs on Apify. This package is a thin client that starts the actor run, waits for it, and hands back the dataset rows.
 
@@ -78,6 +78,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 |---|---|---|---|
 | `channels` | array | no | Public channel usernames (durov or @durov) or links (https://t.me/durov, https://t.me/s/durov). A post link such as https://t.me/durov/542 starts reading at that post and goes back from there. Private invite links do not work: only public channels have a web preview. |
 | `max_messages_per_channel` | number | no | Messages to read from each channel, newest first. Telegram shows 20 a page. Default 20, maximum 5000. |
+| `keywords` | array | no | Optional. Return only messages that mention any of these words or phrases, with the words in `matched_terms`. Non matching messages are not charged. |
 | `since_date` | string | no | Optional. A date such as 2026-11-01, or a number of days back such as 7. Reading stops at the first older message. |
 | `max_charge_usd` | number | no | Optional. The run stops before a charge that would pass this amount. Summary rows are always returned. |
 

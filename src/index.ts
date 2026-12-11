@@ -211,7 +211,7 @@ server.registerTool(
   {
     title: "Get Telegram channel messages",
     description:
-      "Read messages from public Telegram channels through the public t.me web preview. Returns one row per message with text, date, views, reactions, media links, links, hashtags, and forward and reply details, newest first, plus a free summary row per channel with title, subscriber count, and description.",
+      "Read messages from public Telegram channels through the public t.me web preview. Returns one row per message with text, date, views, reactions, media links, links, hashtags, and forward and reply details, newest first, plus a free summary row per channel with title, subscriber count, description, median views, median reactions, posts per day, and median views per subscriber. Pass keywords to get only the messages that mention them, with matched_terms.",
     annotations: {
       title: "Get Telegram channel messages",
       readOnlyHint: false,
@@ -222,6 +222,7 @@ server.registerTool(
     inputSchema: {
       channels: z.array(z.string()).optional().describe("Public channel usernames (durov or @durov) or links (https://t.me/durov, https://t.me/s/durov). A post link such as https://t.me/durov/542 starts reading at that post and goes back from there. Private invite links do not work: only public channels have a web preview."),
       max_messages_per_channel: z.number().optional().describe("Messages to read from each channel, newest first. Telegram shows 20 a page. Default 20, maximum 5000."),
+      keywords: z.array(z.string()).optional().describe("Optional. Return only messages whose text, hashtags, poll, link preview title, or file name contains any of these words or phrases (case does not matter); each row lists them in matched_terms. Non matching messages are not returned and not charged. Each channel is scanned for at most 2,000 messages when set."),
       since_date: z.string().optional().describe("Optional. A date such as 2026-11-01, or a number of days back such as 7. Reading stops at the first older message."),
       max_charge_usd: z.number().optional().describe("Optional. The run stops before a charge that would pass this amount. Summary rows are always returned."),
     },
