@@ -4,6 +4,8 @@
 
 An MCP server for the Mamba Labs Telegram Channel Messages actor on Apify. Public Telegram channel posts as rows.
 
+![Telegram Channel Messages output sample](docs/screenshots/telegram-channel-messages.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
